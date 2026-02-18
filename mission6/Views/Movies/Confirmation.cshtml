@@ -1,0 +1,14 @@
+@model mission6.Models.Movie
+
+@{
+    ViewData["Title"] = "Confirmation";
+}
+
+<h2>Movie Added!</h2>
+
+<p class="mt-3">
+    <strong>@Model.Title</strong> (@Model.Year) was added to the collection.
+</p>
+
+<a class="btn btn-secondary" asp-controller="Movies" asp-action="AddMovie">Add Another</a>
+<a class="btn btn-link" asp-controller="Home" asp-action="Index">Back Home</a>
