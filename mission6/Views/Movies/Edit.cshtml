@@ -1,0 +1,92 @@
+@model mission6.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="MovieId" />
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <input asp-for="Year" class="form-control" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">Category</label>
+                <select asp-for="CategoryId" class="form-select"
+                        asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Director" class="form-label"></label>
+                <input asp-for="Director" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Rating" class="form-label"></label>
+                <select asp-for="Rating" class="form-select">
+                    <option value="">-- Select Rating --</option>
+                    <option>G</option>
+                    <option>PG</option>
+                    <option>PG-13</option>
+                    <option>R</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Edited</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="Edited" value="true" id="editedYes" />
+                    <label class="form-check-label" for="editedYes">Yes</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="Edited" value="false" id="editedNo" />
+                    <label class="form-check-label" for="editedNo">No</label>
+                </div>
+                <span asp-validation-for="Edited" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Copied to Plex</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="true" id="plexYes" />
+                    <label class="form-check-label" for="plexYes">Yes</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="false" id="plexNo" />
+                    <label class="form-check-label" for="plexNo">No</label>
+                </div>
+                <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LentTo" class="form-label">Lent To (optional)</label>
+                <input asp-for="LentTo" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">Notes (optional, max 25 chars)</label>
+                <textarea asp-for="Notes" class="form-control" maxlength="25"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <a asp-action="DisplayMovies" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
