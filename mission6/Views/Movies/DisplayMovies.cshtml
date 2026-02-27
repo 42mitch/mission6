@@ -1,0 +1,60 @@
+@model IEnumerable<mission6.Models.Movie>
+
+@{
+    ViewData["Title"] = "The Collection";
+}
+
+<h2>The Complete Joel Hilton Film Collection</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Category</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Copied to Plex</th>
+            <th>Lent To</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Title</td>
+                <td>@m.Year</td>
+                <td>@m.Category.CategoryName</td>
+                <td>@m.Director</td>
+                <td>@m.Rating</td>
+                <td>@m.Edited</td>
+                <td>@m.CopiedToPlex</td>
+                <td>@m.LentTo</td>
+                <td>@m.Notes</td>
+                <td>
+                    <a class="btn btn-sm btn-primary"
+                       asp-controller="Movies"
+                       asp-action="Edit"
+                       asp-route-id="@m.MovieId">
+                        Edit
+                    </a>
+                    <form method="post"
+                          asp-controller="Movies"
+                          asp-action="Delete"
+                          asp-route-id="@m.MovieId"
+                          style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Delete this movie?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

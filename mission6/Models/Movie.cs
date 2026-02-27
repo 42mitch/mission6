@@ -7,9 +7,9 @@ namespace mission6.Models
         [Key]
         public int MovieId { get; set; }
 
-        // Required fields
         [Required]
-        public string Category { get; set; } = string.Empty;
+        public int CategoryId { get; set; }
+        public Category? Category { get; set; }
 
         [Required]
         public string Title { get; set; } = string.Empty;
@@ -18,15 +18,15 @@ namespace mission6.Models
         [Range(1888, 3000, ErrorMessage = "Please enter a valid year.")]
         public int Year { get; set; }
 
-        [Required]
-        public string Director { get; set; } = string.Empty;
+        public string? Director { get; set; }
 
-        // Required rating, but dropdown values restricted in the view
-        [Required]
-        public string Rating { get; set; } = string.Empty;
+        public string? Rating { get; set; }
 
-        // Optional fields per assignment
-        public bool? Edited { get; set; }
+        [Required]
+        public bool Edited { get; set; }
+
+        [Required]
+        public bool CopiedToPlex { get; set; }
 
         public string? LentTo { get; set; }
 

@@ -10,5 +10,6 @@ namespace mission6.Data
         }
 
         public DbSet<Movie> Movies => Set<Movie>();
+        public DbSet<Category> Categories => Set<Category>();
     }
 }
